@@ -24,6 +24,7 @@ class ProtectedPortalRoutesTest extends TestCase
             'resident record deletion' => ['DELETE', '/api/residents-management/1'],
             'staff records' => ['GET', '/api/staff-records'],
             'staff profile details' => ['GET', '/api/staff-records/1'],
+            'monthly supervision generation' => ['POST', '/api/admin/staff-records/1/supervisions'],
             'staff record deletion' => ['DELETE', '/api/staff-records/1'],
             'staff document upload' => ['POST', '/api/staff/documents'],
             'staff document download' => ['GET', '/api/staff-documents/1/download'],

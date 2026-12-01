@@ -40,6 +40,7 @@ use App\Http\Controllers\StaffSelfServiceController;
 use App\Http\Controllers\StaffDocumentController;
 use App\Http\Controllers\UserAccessController;
 use App\Http\Controllers\SupervisionArchiveController;
+use App\Http\Controllers\MonthlySupervisionController;
 
 
 
@@ -177,6 +178,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('rearrange-staff-supervision', [StaffSupervisionScheduleController::class, 'rearrange_questions']);
         Route::post('add-supervision-questions', [StaffSupervisionScheduleController::class, 'add_questions']);
     });
+
+    Route::post('admin/staff-records/{staffRecord}/supervisions', [MonthlySupervisionController::class, 'store'])
+        ->middleware(['role:admin', 'permission:supervision.manage']);
 
     Route::prefix('admin/supervision-archives')->middleware(['role:admin', 'permission:supervision.manage'])->group(function () {
         Route::get('', [SupervisionArchiveController::class, 'index']);
